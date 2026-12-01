@@ -71,7 +71,7 @@ window.PORTFOLIO = {
       description:
         "스도쿠 한 판의 성취가 방을 채우는 보상으로 이어지도록 설계한 세로형 모바일 게임입니다. 10개 지역 · 400문제 · 지역별 보상 가구 20종을 기획부터 제작, BM 설계와 Google Play 출시 준비까지 혼자 진행하고 있습니다.",
       tech: ["Godot", "GDScript", "Blender", "Codex", "Claude Code", "Git"],
-      image: "assets/images/sudoku-room-glass.jpg",
+      image: "assets/images/sudoku-cover.jpg",
       links: { demo: "https://3rd-person-team.github.io/sudoku-web-demo/" },
       sections: [
         {
