@@ -163,6 +163,11 @@
                   .join("")}</div>`
               : ""
           }
+          ${
+            s.wide // 가로로 긴 이미지는 별도 줄에 전체 폭으로
+              ? `<div class="shots shots-1"><a href="${esc(s.wide)}" target="_blank" rel="noopener">${img(s.wide, `${pr.title} – ${s.title}`)}</a></div>`
+              : ""
+          }
         </section>`
       )
       .join("");
