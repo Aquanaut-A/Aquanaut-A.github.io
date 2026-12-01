@@ -81,7 +81,7 @@ window.PORTFOLIO = {
             "처음 3별을 달성한 스테이지만 가구를 지급하고, 결과 화면에서는 닫힌 선물 상자만 보여줘 홈으로 돌아가 여는 기대감을 만들었습니다. 연속 클리어로 보상이 쌓여도 상자는 하나로 모아 한 번에 여러 가구를 받는 순간을 연출했습니다.",
             "1 · 2별일 때만 재도전 버튼을 보여주고 3별이면 숨겨, 더 좋은 기록을 노릴 이유가 있을 때만 재도전을 권하도록 했습니다.",
           ],
-          images: ["assets/images/sudoku-title.jpg", "assets/images/sudoku-room-clock.jpg"],
+          images: ["assets/images/sudoku-title.jpg", "assets/images/sudoku-room-clock.jpg", "assets/images/sudoku-gift-arrived.jpg", "assets/images/sudoku-gift-open.jpg"],
         },
         {
           title: "퍼즐 · 난이도 설계",
@@ -90,7 +90,7 @@ window.PORTFOLIO = {
             "일반 모드는 쉬운 문제에서 시작해 점진적으로 어려워지고, 힌트는 별 1개를 쓰거나 광고를 보고 별을 지키는 방식(한 판 5회) 중 고를 수 있습니다. 어려움 모드는 힌트 없이 3회 오답 시 실패하되 무료로 재도전할 수 있게 해, 긴장감과 부담 사이의 균형을 잡았습니다.",
             "일반 n번을 3별로 끝내면 그 가구와 어려움 n번이 바로 열리고, 지역의 일반 스테이지를 모두 3별로 끝내면 다음 지역이 열리도록 해금 흐름을 설계했습니다. 어려움 n번을 깨면 그 가구의 배색 세트를 받아, 3별과 어려움에 각각 도전할 이유를 만들었습니다.",
           ],
-          images: ["assets/images/sudoku-stages.jpg", "assets/images/sudoku-puzzle.jpg"],
+          images: ["assets/images/sudoku-stages.jpg", "assets/images/sudoku-puzzle.jpg", "assets/images/sudoku-hint.jpg", "assets/images/sudoku-hard-success.jpg"],
         },
         {
           title: "UI / UX 기획",
@@ -99,6 +99,7 @@ window.PORTFOLIO = {
             "방 벽의 스도쿠 종이를 누르면 종이가 확대되며 20개 스테이지가 펼쳐지도록 해, 메뉴 대신 공간 안의 사물로 퍼즐에 진입하게 했습니다.",
             "타이틀은 첫 실행 · 진행 중 · 미완료 판 보유 상태에 따라 '시작하기 / 홈으로 / 이어하기'를 다르게 보여주고, 마지막으로 보던 방과 마지막으로 풀던 퍼즐을 각각 저장해 돌아오는 흐름을 정리했습니다.",
           ],
+          images: ["assets/images/sudoku-stage-select.jpg", "assets/images/sudoku-decorate.jpg", "assets/images/sudoku-room-theme.jpg"],
         },
         {
           title: "콘텐츠 · 오브제 제작",
@@ -108,8 +109,8 @@ window.PORTFOLIO = {
             "어려움 모드 완료 보상으로 시계 수리점의 투르비용처럼 정교한 기계 구조의 희귀 오브제를 따로 제작하고, 최대 2.6배까지 확대해 감상할 수 있게 해 일반 보상과 구분되는 수집 목표를 만들었습니다.",
             "판매용 컬렉션 팩 오브제로 계절이 바뀌는 분재, 꽃비 내리는 구름 찻잔, 그림 밖으로 헤엄쳐 나오는 잉어, 열쇠로 여는 자물쇠 책을 만들고, 팩 테마마다 전용 가구 20종을 따로 모델링했습니다.",
           ],
-          images: ["assets/images/sudoku-tourbillon.jpg", "assets/images/sudoku-tourbillon-zoom.jpg", "assets/images/sudoku-lock-book.jpg"],
-          wide: "assets/images/sudoku-bonsai-seasons.jpg",
+          images: ["assets/images/sudoku-tourbillon.jpg", "assets/images/sudoku-tourbillon-zoom.jpg", "assets/images/sudoku-lock-book.jpg", "assets/images/sudoku-teacup-bloom.jpg"],
+          wide: ["assets/images/sudoku-rooms.jpg", "assets/images/sudoku-bonsai-seasons.jpg"],
         },
         {
           title: "BM 설계",
@@ -119,7 +120,7 @@ window.PORTFOLIO = {
             "광고는 플레이어가 고르는 보상형 힌트에만 쓰고, 광고가 취소 · 실패하면 별과 보드를 그대로 두도록 예외 흐름까지 정했습니다.",
             "상점에서 팩 테마를 내 방에 미리 입혀 보게 하고, Google Play 결제와 AdMob 보상형 광고를 연동해 1.0.0 출시를 준비하고 있습니다.",
           ],
-          images: ["assets/images/sudoku-shop.jpg"],
+          images: ["assets/images/sudoku-shop.jpg", "assets/images/sudoku-pack-detail.jpg", "assets/images/sudoku-theme-product.jpg"],
         },
         {
           title: "튜토리얼 설계",
