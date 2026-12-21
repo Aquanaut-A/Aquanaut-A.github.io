@@ -104,7 +104,7 @@
       .map(
         ({ pr, i }) => `
         <article class="card" tabindex="0" role="button" data-index="${i}" aria-label="${esc(pr.title)} 자세히 보기">
-          <div class="card-thumb">${thumb(pr)}${pr.award ? `<span class="badge">🏆 ${esc(pr.award)}</span>` : ""}</div>
+          <div class="card-thumb">${thumb(pr)}${pr.award ? `<span class="badge">🏆 ${esc(pr.award)}</span>` : pr.highlight ? `<span class="badge badge-quiet">🎮 ${esc(pr.highlight)}</span>` : ""}</div>
           <div class="card-body">
             <p class="card-meta mono">${meta(pr)}</p>
             <h3>${esc(pr.title)}</h3>
@@ -178,6 +178,7 @@
       <p class="card-meta mono">${meta(pr)}</p>
       <h3>${esc(pr.title)}</h3>
       ${pr.award ? `<p class="award">🏆 ${esc(pr.award)}</p>` : ""}
+      ${pr.highlight ? `<p class="award award-quiet">🎮 ${esc(pr.highlight)}</p>` : ""}
       <p class="modal-desc">${esc(pr.description || pr.summary)}</p>
       ${statsHtml(pr.stats)}
       <dl class="facts">
