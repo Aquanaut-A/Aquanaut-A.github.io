@@ -148,6 +148,13 @@
             .join("")}</div>
         </section>`
       : "";
+  // 유튜브 영상 (video: 영상 ID)
+  const videoHtml = (pr) =>
+    pr.video
+      ? `<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/${esc(pr.video)}?rel=0" title="${esc(pr.title)} 트레일러"
+           allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>`
+      : "";
+
   function openProject(i) {
     const pr = data.projects[i];
     const sections = (pr.sections || [])
@@ -158,15 +165,20 @@
           <ul class="points">${(s.points || []).map((t) => `<li>${esc(t)}</li>`).join("")}</ul>
           ${
             (s.images || []).length
-              ? `<div class="shots shots-${Math.min(s.images.length, 3)}">${s.images
+              ? `<div class="shots shots-${s.cols || Math.min(s.images.length, 3)}">${s.images
                   .map((src) => `<a href="${esc(src)}" target="_blank" rel="noopener">${img(src, `${pr.title} – ${s.title}`)}</a>`)
                   .join("")}</div>`
               : ""
           }
           ${
-            // 가로로 긴 이미지는 한 장씩 전체 폭으로
-            [].concat(s.wide || [])
-              .map((src) => `<div class="shots shots-1"><a href="${esc(src)}" target="_blank" rel="noopener">${img(src, `${pr.title} – ${s.title}`)}</a></div>`)
+            // 가로로 긴 이미지는 한 장씩 전체 폭으로 ("경로" 또는 { src, caption })
+            []
+              .concat(s.wide || [])
+              .map((w) => (typeof w === "string" ? { src: w } : w))
+              .map(
+                ({ src, caption }) =>
+                  `<div class="shots shots-1"><a href="${esc(src)}" target="_blank" rel="noopener">${img(src, caption || `${pr.title} – ${s.title}`)}</a>${caption ? `<p class="shot-caption">${esc(caption)}</p>` : ""}</div>`
+              )
               .join("")
           }
         </section>`
@@ -180,6 +192,7 @@
       ${pr.award ? `<p class="award">🏆 ${esc(pr.award)}</p>` : ""}
       ${pr.highlight ? `<p class="award award-quiet">🎮 ${esc(pr.highlight)}</p>` : ""}
       <p class="modal-desc">${esc(pr.description || pr.summary)}</p>
+      ${videoHtml(pr)}
       ${statsHtml(pr.stats)}
       <dl class="facts">
         ${pr.roles ? `<div><dt>담당</dt><dd>${tags(pr.roles)}</dd></div>` : ""}
@@ -231,6 +244,7 @@
     }
   });
   $("modalClose").addEventListener("click", () => modal.close());
+  modal.addEventListener("close", () => modal.querySelector(".video")?.remove()); // 닫으면 영상도 멈춤
   modal.addEventListener("click", (e) => {
     if (e.target === modal) modal.close(); // 바깥 클릭 시 닫기
   });

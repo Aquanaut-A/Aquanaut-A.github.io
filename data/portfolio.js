@@ -75,6 +75,7 @@ window.PORTFOLIO = {
       tech: ["LÖVE", "Lua", "Claude Code", "Gemini", "SpriteCook", "Suno", "Splice", "Git"],
       image: "assets/images/hanipbada-cover.jpg",
       links: { store: "https://aquanaut-a.itch.io/one-bite-sea" },
+      video: "S6y9W5hRF6k", // 유튜브 트레일러
       sections: [
         {
           title: "코어 루프 설계",
@@ -83,7 +84,8 @@ window.PORTFOLIO = {
             "화면 위 먹이사슬 그림에 생물을 크기순으로 늘어놓고 지금 먹을 수 있는 칸까지만 밝혀, 위험 표시 없이 크기만으로 판단하게 했습니다.",
             "쉬지 않고 먹으면 COMBO로 점수가 2 · 3배가 되고, 한 무리를 놓치지 않고 다 먹으면 보너스를 줘 무리를 통째로 노릴 이유를 만들었습니다. 잡히면 성장 단계와 점수가 한 단계 전으로 돌아갑니다.",
           ],
-          images: ["assets/images/hanipbada-feed.gif", "assets/images/hanipbada-play.jpg", "assets/images/hanipbada-result.jpg"],
+          cols: 2,
+          images: ["assets/images/hanipbada-rampage.gif", "assets/images/hanipbada-feed.gif", "assets/images/hanipbada-play.jpg", "assets/images/hanipbada-result.jpg"],
         },
         {
           title: "스테이지 · 난이도 설계",
@@ -101,6 +103,7 @@ window.PORTFOLIO = {
             "변칙 · 보스 스테이지에 들어갈 때는 규칙을 그림으로 보여 주는 목표 카드를 띄워, 긴 설명 없이 이번 판의 규칙을 알게 했습니다.",
             "구역은 바다 해도에서 고르고 구역 안에서는 길을 따라 스테이지를 열며, 도감은 펼친 책 모양으로 만들었습니다.",
             "640×480 화면도 지원하고, PC판은 마지막에 쓴 장치에 맞춰 버튼 안내가 키 이름이나 PlayStation 기호로 바뀌게 했습니다.",
+            "PC판에서는 동작마다 키를 다시 정할 수 있고, 메뉴는 마우스로도 고를 수 있습니다.",
           ],
           images: ["assets/images/hanipbada-chart.jpg", "assets/images/hanipbada-dex.jpg", "assets/images/hanipbada-settings.jpg"],
         },
@@ -111,8 +114,9 @@ window.PORTFOLIO = {
             "보스전 6개를 모두 다른 방식으로 만들었습니다. 곰치는 몸을 키워 삼키고, 혹돔은 꼬리를 물어 쫓아내고, 대왕오징어는 촉수를 끊은 뒤 본체를 삼킵니다.",
             "폐그물 · 낚싯바늘처럼 사람이 만든 위험을 넣고, 위험 요소가 다른 물고기에게도 똑같이 통하게 했습니다.",
             "도전 과제 87개 중 구역마다 평범하게 진행하면 채워지는 '열쇠' 5개를 모으면 숨은 놀이 스테이지가 열리고, 도감 38종에는 생물마다 실제 생태 이야기를 담았습니다.",
+            "스토리와 별개로, 연 주인공을 골라 버티는 무한 모드를 만들었습니다. 약 5분에 걸쳐 난이도가 오르고 45초마다 위험 요소 조합이 바뀌며, 상위 5개 기록이 남습니다.",
           ],
-          images: ["assets/images/hanipbada-gomchi.gif", "assets/images/hanipbada-ink.gif", "assets/images/hanipbada-hidden.jpg", "assets/images/hanipbada-achievements.jpg"],
+          images: ["assets/images/hanipbada-gomchi.gif", "assets/images/hanipbada-mako.gif", "assets/images/hanipbada-ink.gif", "assets/images/hanipbada-hidden.jpg", "assets/images/hanipbada-achievements.jpg"],
           wide: ["assets/images/hanipbada-zones.jpg"],
         },
         {
@@ -122,6 +126,11 @@ window.PORTFOLIO = {
             "출시 시점을 itch.io 겨울 세일 기간에 맞춰, 출시 직후부터 세일이 끝나는 1월 초까지 25% 할인($6)을 걸었습니다.",
             "지원 기기 표를 '직접 테스트함 / 조건상 될 것 / 지원 안 함'으로 나눠, 테스트하지 않은 기기를 되는 것처럼 적지 않았습니다.",
             "그림 · 음악 · 코드 · 번역에 생성형 AI를 쓴 범위를 스토어 페이지에 항목별로 공개했습니다.",
+            "판매 페이지에는 '내 기기에는 어떤 파일?' 표와 기기 · 펌웨어별 설치 순서를 넣어, 사기 전에 받을 파일과 설치 방법을 알 수 있게 했습니다.",
+          ],
+          wide: [
+            "assets/images/hanipbada-banner.jpg",
+            { src: "assets/images/hanipbada-mockup.jpg", caption: "판매 페이지용 게임기 목업 (실제 기기 사진 아님)" },
           ],
         },
         {
@@ -147,6 +156,7 @@ window.PORTFOLIO = {
             "Claude Code 세션을 그림 · 소리 · 난이도 · 판매 준비 같은 주제별 브랜치로 나눠 병렬로 진행하고 main에 합쳤습니다.",
             "그림은 복잡한 생물 · 배경은 Gemini, 단순한 소품은 SpriteCook으로 나눠 만들고 직접 고르고 다듬었습니다.",
             "자동 플레이 · 화면 자동 촬영 · 성능 측정 · 멈춤 감지 같은 개발용 실행 옵션을 만들어, 사람 손 없이 반복 검증할 수 있게 했습니다.",
+            "약 30초 트레일러도 스크립트로 만들었습니다. 봇 플레이를 자동으로 녹화하고, 배경음악의 마디에 맞춰 장면을 자른 뒤 그때 난 실제 효과음을 섞습니다.",
             "사용한 Splice 샘플 213개의 출처와 라이선스 근거를 대장으로 기록했습니다.",
           ],
         },
@@ -157,6 +167,7 @@ window.PORTFOLIO = {
             "영어판 화면 60여 장을 찍어 넘치는 문구를 찾고, 글자를 줄여 그리던 문구 40여 개는 뜻을 지키며 짧게 다시 썼습니다.",
             "판매 파일 네 종을 각각 스크립트 하나로 만들게 해, 매번 같은 구성으로 묶이게 했습니다.",
           ],
+          wide: { src: "assets/images/hanipbada-dex-en.jpg", caption: "영어판 도감 화면" },
         },
       ],
     },
