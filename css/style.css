@@ -146,9 +146,22 @@ img { max-width: 100%; display: block; }
   40%, 100% { transform: translateX(100%); }
 }
 @media (prefers-reduced-motion: reduce) { .badge::after { animation: none; opacity: 0; } }
-/* 수상이 아닌 성과 딱지: 흰 바탕 + 남색 테두리, 반짝임 없음 */
+/* 수상이 아닌 성과 딱지: 흰 바탕 + 남색 테두리 */
 .badge-quiet { background: var(--main); color: var(--headline); border: 2px solid var(--stroke); padding: 2px 10px; }
-.badge-quiet::after { content: none; }
+/* 딱지 아래쪽에서 바닷물이 찰랑이는 효과 (반짝임 대신) */
+.badge-quiet::after {
+  inset: auto 0 -3px -40px; height: 13px; opacity: 1; transform: none;
+  background: var(--secondary);
+  --wave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='20' viewBox='0 0 40 20'%3E%3Cpath d='M0 4Q10 -2 20 4T40 4V20H0Z'/%3E%3C/svg%3E");
+  -webkit-mask: var(--wave) 0 0 / 40px 20px repeat-x; mask: var(--wave) 0 0 / 40px 20px repeat-x;
+  animation: badge-wave 2.4s linear infinite;
+}
+@keyframes badge-wave {
+  0% { transform: translate(0, 1px); }
+  50% { transform: translate(20px, -2px); }
+  100% { transform: translate(40px, 1px); }
+}
+@media (prefers-reduced-motion: reduce) { .badge-quiet::after { animation: none; opacity: 1; } }
 .card-body { padding: 18px 20px 20px; }
 .card-meta { color: var(--paragraph); font-size: 0.78rem; margin: 0 0 4px; }
 .card h3 { margin: 0 0 6px; font-size: 1.15rem; }
